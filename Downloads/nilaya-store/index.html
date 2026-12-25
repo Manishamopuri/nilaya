@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nilaya – Home goods, made to be lived with</title>
+<meta name="claude:search" content="Nilaya is a demo online store for home and lifestyle goods. Visitors browse a landing page, search and filter products, add items to a cart drawer, and sign up or log in. Bright indigo and saffron design with a bag-and-arch logo. Includes a wishlist, product quick view, free-delivery progress bar and a sale countdown, a Ctrl+K quick-search palette, a features grid and a scroll progress bar. The logo is a doorway arch that doubles as a bag handle; the cart accepts a coupon code and a saved-items view lists wishlisted products. Products, categories and the hero scene use inline vector illustrations. Similar to a small Shopify storefront.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='15' fill='%232a2f8f'/%3E%3Cpath d='M14 36V23a10 10 0 0 1 20 0v13M10 36h28' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M19 36V24a5 5 0 0 1 10 0v12z' fill='%23f2a33a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Nilaya home">
+      <svg class="logo" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a52e8"/><stop offset="1" stop-color="#0e7c7b"/></linearGradient></defs>
+        <rect width="48" height="48" rx="15" fill="url(#lg)"/><circle cx="37" cy="11" r="3" fill="#f2a33a"/>
+        <path class="door" d="M19 36V24a5 5 0 0 1 10 0v12z" fill="#f2a33a"/><path d="M14 36V23a10 10 0 0 1 20 0v13M10 36h28" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+        
+        
+      </svg>
+      <span class="brand-txt"><span class="brand-name">Nilaya</span><small>home &amp; living</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Main"><a href="#shop" data-scroll>Shop</a><a href="#categories" data-scroll>Categories</a><a href="#reviews" data-scroll>Reviews</a></nav>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="cmdBtn" aria-label="Quick search (Ctrl+K)" title="Quick search (Ctrl+K)">🔍</button>
+    <button class="icon-btn" id="wishBtn" aria-label="Saved items">♡<span class="badge" id="wishCount">0</span></button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="icon-btn" id="cartBtn" aria-label="Open cart">🛍<span class="badge" id="cartCount">0</span></button>
+    <span id="guestNav" style="display:flex;gap:8px"><a class="btn ghost" href="#login">Log in</a><a class="btn" href="#signup">Sign up</a></span>
+    <span id="userNav" class="hide" style="display:flex;gap:8px;align-items:center"><b id="hello"></b><button class="btn ghost" id="logout">Log out</button></span>
+  </div>
+</header>
+
+<main>
+<!-- LANDING -->
+<div id="view-home"><div class="aurora" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Things for your home, chosen with care.</h1>
+        <p>Nilaya brings together small-batch décor, kitchenware and daily essentials from makers across India. Free delivery over ₹999 and 30-day returns.</p>
+        <div class="cta"><a class="btn accent big" href="#shop" data-scroll>Shop new arrivals</a><a class="btn ghost big" href="#signup">Create account</a></div>
+        <div class="perks"><span>🚚 Free delivery over ₹999</span><span>↩ 30-day returns</span><span>🔒 Secure checkout</span></div>
+        <div class="stats"><div><b data-count="40" data-suf="k+">0</b><small>Happy homes</small></div><div><b data-count="350" data-suf="+">0</b><small>Indian makers</small></div><div><b data-count="4.8" data-dec="1">0</b><small>Average rating</small></div></div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="blob"></div>
+        <svg class="scene" viewBox="0 0 400 400"><rect x="70" y="250" width="260" height="14" rx="7" fill="#fff" opacity=".9"/><path d="M110 264v40M290 264v40" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/><path d="M130 250l8-44h44l8 44z" fill="#f2a33a"/><path d="M160 206c-10-30-30-40-50-38 6 26 24 38 50 38zM160 206c10-34 32-44 52-40-6 28-26 40-52 40zM160 206c-4-36 0-58 0-76 14 18 14 48 0 76z" fill="#d8f5e4"/><rect x="230" y="214" width="34" height="36" rx="8" fill="#fff"/><path d="M264 224h8a8 8 0 0 1 0 18h-8" fill="none" stroke="#fff" stroke-width="6"/><path d="M236 204q4-10 0-18M250 204q4-10 0-18" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/><rect x="95" y="86" width="86" height="64" rx="8" fill="none" stroke="#fff" stroke-width="6"/><circle cx="138" cy="112" r="13" fill="#f2a33a"/><path d="M98 147l30-26 24 18 20-14 6 22z" fill="#fff" opacity=".85"/><path d="M290 80v50" stroke="#fff" stroke-width="5"/><path d="M262 170h56l-12-44h-32z" fill="#f2a33a"/><ellipse cx="290" cy="180" rx="46" ry="10" fill="#fff6c8" opacity=".5"/><ellipse cx="200" cy="336" rx="130" ry="16" fill="#fff" opacity=".2"/></svg>
+        <div class="float f1"><span class="e">🪴</span><div>Jute planter<small>₹649</small></div></div>
+        <div class="float f2"><span class="e">🕯️</span><div>Soy candle<small>₹399</small></div></div>
+        <div class="float f3"><span class="e">☕</span><div>Clay mug set<small>₹899</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marq" aria-hidden="true"><div><span>Handmade in India</span><span>Free delivery over ₹999</span><span>30-day easy returns</span><span>Recycled packaging</span><span>New drops every week</span><span>Secure checkout</span><span>Handmade in India</span><span>Free delivery over ₹999</span><span>30-day easy returns</span><span>Recycled packaging</span><span>New drops every week</span><span>Secure checkout</span></div></div>
+  <section style="padding-bottom:0"><div class="wrap"><div class="flash"><div><h2>Winter sale: up to 30% off</h2><p>Ends tonight at midnight. Prices already reduced.</p></div><div class="cd" role="timer"><div><b id="cdh">00</b><small>hrs</small></div><div><b id="cdm">00</b><small>min</small></div><div><b id="cds">00</b><small>sec</small></div></div><a class="btn accent big" href="#shop" data-scroll>Shop the sale</a></div></div></section>
+  <section id="categories"><div class="wrap">
+    <div class="sec-head"><h2>Shop by room</h2></div>
+    <div class="cats" id="cats"></div>
+  </div></section>
+
+  <section id="shop"><div class="wrap">
+    <div class="sec-head">
+      <h2>New arrivals</h2>
+      <div class="tools"><div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+        <input class="search" id="q" type="search" placeholder="Search products" aria-label="Search products">
+        <select id="sort" style="width:auto" aria-label="Sort"><option value="">Featured</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option><option value="rate">Top rated</option></select></div>
+    </div>
+    <div class="grid" id="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="promo">
+      <div><h2>Get ₹150 off your first order</h2><p>Join the Nilaya list for new drops and member-only offers.</p></div>
+      <form id="news"><input type="email" id="newsEmail" placeholder="you@example.com" aria-label="Email" required><button class="btn accent" type="submit">Get ₹150 off</button></form>
+    </div>
+  </div></section>
+
+  <section><div class="wrap"><div class="sec-head"><h2>Why homes choose Nilaya</h2></div>
+    <div class="bento">
+      <div class="bx a"><span class="big">🤝</span><div><h3>Made by 350+ Indian makers</h3><p>Every piece comes straight from the workshop, so makers keep a fair share of each sale.</p></div></div>
+      <div class="bx"><span class="big">🚚</span><div><h3>2-day dispatch</h3><p>Order today, shipped in 48 hours.</p></div></div>
+      <div class="bx"><span class="big">↩️</span><div><h3>30-day returns</h3><p>Changed your mind? Send it back free.</p></div></div>
+      <div class="bx b"><span class="big">♻️</span><div><h3>Plastic-free packaging</h3><p>Recycled paper and compostable fillers on every parcel.</p></div></div>
+    </div></div></section>
+
+  <section id="reviews"><div class="wrap">
+    <div class="sec-head"><h2>Loved by 40,000+ homes</h2></div>
+    <div class="reviews">
+      <div class="rev"><div class="stars">★★★★★</div><p>The mug set arrived wrapped in recycled paper and not a single chip. It feels handmade, because it is.</p><small>Ananya R., Hyderabad</small></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>Ordered on Monday, candle on my desk by Thursday. The smell is gentle, not perfumey.</p><small>Karthik S., Tirupati</small></div>
+      <div class="rev"><div class="stars">★★★★☆</div><p>Great quality planters. I wish there were more colour options, but returns were painless.</p><small>Meera N., Bengaluru</small></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- LOGIN -->
+<div id="view-login" class="hide">
+  <div class="auth">
+    <div class="auth-art"><a class="brand" href="#home"><span class="brand-name" style="color:#fff">Nilaya</span></a>
+      <div><h2>Welcome back to your home edit.</h2><p style="opacity:.85;margin-top:12px">Pick up where you left off: saved items, orders and your cart.</p></div>
+      <ul><li>✓ Track every order in one place</li><li>✓ Faster checkout with saved details</li><li>✓ Member-only early access</li></ul></div>
+    <div class="auth-form"><div class="auth-box">
+      <h1>Log in</h1><p>Enter your details to access your account.</p>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="email" placeholder="you@example.com"><div class="err" data-for="lEmail"></div></div>
+        <div class="field"><label for="lPass">Password</label><div class="pw"><input id="lPass" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" data-toggle="lPass">Show</button></div><div class="err" data-for="lPass"></div></div>
+        <div class="row"><label><input type="checkbox" id="remember"> Keep me logged in</label><a href="#login" id="forgot">Forgot password?</a></div>
+        <button class="btn big" style="width:100%" type="submit">Log in</button>
+        <div class="err" id="lErr" style="text-align:center;margin-top:10px"></div>
+      </form>
+      <div class="divider">or</div>
+      <button class="btn ghost big" style="width:100%" id="guest">Continue as guest</button>
+      <p class="alt">New to Nilaya? <a href="#signup">Create an account</a></p>
+      <div class="note">Demo store: accounts are saved only in this browser.</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- SIGNUP -->
+<div id="view-signup" class="hide">
+  <div class="auth">
+    <div class="auth-art"><a class="brand" href="#home"><span class="brand-name" style="color:#fff">Nilaya</span></a>
+      <div><h2>Make your place feel like yours.</h2><p style="opacity:.85;margin-top:12px">Create a free account and get ₹150 off your first order.</p></div>
+      <ul><li>✓ Free delivery over ₹999</li><li>✓ 30-day easy returns</li><li>✓ Wishlist and order history</li></ul></div>
+    <div class="auth-form"><div class="auth-box">
+      <h1>Create account</h1><p>It takes less than a minute.</p>
+      <form id="signupForm" novalidate>
+        <div class="field"><label for="sName">Full name</label><input id="sName" autocomplete="name" placeholder="Your name"><div class="err" data-for="sName"></div></div>
+        <div class="field"><label for="sEmail">Email</label><input id="sEmail" type="email" autocomplete="email" placeholder="you@example.com"><div class="err" data-for="sEmail"></div></div>
+        <div class="field"><label for="sPass">Password</label><div class="pw"><input id="sPass" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" data-toggle="sPass">Show</button></div><div class="meter"><i id="meter"></i></div><div class="err" data-for="sPass"></div></div>
+        <div class="field"><label for="sPass2">Confirm password</label><input id="sPass2" type="password" autocomplete="new-password" placeholder="Repeat password"><div class="err" data-for="sPass2"></div></div>
+        <div class="row"><label><input type="checkbox" id="terms"> I agree to the Terms and Privacy Policy</label></div>
+        <div class="err" data-for="terms" style="margin-top:-12px;margin-bottom:10px"></div>
+        <button class="btn big" style="width:100%" type="submit">Create account</button>
+      </form>
+      <p class="alt">Already a member? <a href="#login">Log in</a></p>
+    </div></div>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap foot">
+  <div><b class="brand-name" style="color:var(--brand);font-size:1.3rem">Nilaya</b><p style="max-width:28ch">Home goods, made to be lived with.</p></div>
+  <div><b style="color:var(--ink)">Shop</b><a href="#shop" data-scroll>New arrivals</a><a href="#categories" data-scroll>Categories</a></div>
+  <div><b style="color:var(--ink)">Account</b><a href="#login">Log in</a><a href="#signup">Sign up</a></div>
+  <div><b style="color:var(--ink)">Help</b><a href="#home">Shipping</a><a href="#home">Returns</a></div>
+</div><div class="wrap" style="margin-top:20px;font-size:.88rem">© 2026 Nilaya. Demo storefront.</div></footer>
+
+<div class="prog" id="prog"></div><div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="d-head"><h3 style="font-size:1.3rem">Your cart</h3><button class="icon-btn" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div class="d-body" id="cartBody"></div>
+  <div class="d-foot" id="cartFoot"></div>
+</aside>
+<div class="modal" id="qv" role="dialog" aria-modal="true" aria-label="Product quick view"><div class="m-box"><button class="icon-btn m-x" id="qvx" aria-label="Close">✕</button><div class="m-art" id="qvArt" aria-hidden="true"></div><div class="m-info" id="qvInfo"></div></div></div>
+<div class="modal" id="cmd" role="dialog" aria-modal="true" aria-label="Quick search"><div class="cmd-box"><input class="cmdk-in" id="cmdIn" placeholder="Search products or jump to a page" autocomplete="off" aria-label="Quick search"><div class="cmd-list" id="cmdList"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

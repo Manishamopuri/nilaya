@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nilaya – Home goods, made to be lived with</title>
+<meta name="claude:search" content="Nilaya is a demo online store for home and lifestyle goods. Visitors browse a landing page, search and filter products, add items to a cart drawer, and sign up or log in. Bright indigo and saffron design with a bag-and-arch logo. Includes a wishlist, product quick view, free-delivery progress bar and a sale countdown, a Ctrl+K quick-search palette, a features grid and a scroll progress bar. The logo is a doorway arch that doubles as a bag handle; the cart accepts a coupon code and a saved-items view lists wishlisted products. Products, categories and the hero scene use inline vector illustrations. Similar to a small Shopify storefront.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='15' fill='%232a2f8f'/%3E%3Cpath d='M14 36V23a10 10 0 0 1 20 0v13M10 36h28' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M19 36V24a5 5 0 0 1 10 0v12z' fill='%23f2a33a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7fb;--surface:#fff;--ink:#14173d;--muted:#5d6286;--line:#e1e4f0;--brand:#2a2f8f;--brand-ink:#fff;--accent:#f2a33a;--teal:#0e7c7b;--danger:#c0362c;--ok:#1a7f4b;--shadow:0 10px 30px rgba(20,23,61,.10);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f26;--surface:#171a3b;--ink:#eef0ff;--muted:#a3a8d0;--line:#2a2e5a;--brand:#8e94ff;--brand-ink:#0d0f26;--shadow:0 10px 30px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#0d0f26;--surface:#171a3b;--ink:#eef0ff;--muted:#a3a8d0;--line:#2a2e5a;--brand:#8e94ff;--brand-ink:#0d0f26;--shadow:0 10px 30px rgba(0,0,0,.4)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'DM Sans',system-ui,sans-serif}
+h1,h2,h3,.brand-name{font-family:'Bricolage Grotesque','DM Sans',sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-name{font-size:1.6rem;font-weight:800;color:var(--brand)}
+.nav-links{display:flex;gap:22px;margin-left:24px}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:500}
+.nav-links a:hover{color:var(--ink)}
+.spacer{flex:1}
+.btn{border:1px solid transparent;border-radius:12px;padding:10px 18px;font-weight:700;background:var(--brand);color:var(--brand-ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.accent{background:var(--accent);color:#2a1a00}
+.btn.big{padding:14px 26px;font-size:1.05rem}
+.icon-btn{position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center}
+.badge{position:absolute;top:-6px;right:-6px;background:var(--accent);color:#2a1a00;font-size:.72rem;font-weight:800;min-width:20px;height:20px;border-radius:10px;display:grid;place-items:center;padding:0 5px}
+.hide{display:none!important}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:64px 0 48px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800}
+.hero p{color:var(--muted);font-size:1.15rem;max-width:34em;margin:18px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.perks{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;color:var(--muted);font-size:.95rem}
+.stage{position:relative;aspect-ratio:1/1;max-width:480px;width:100%;margin:0 auto}
+.stage .blob{position:absolute;inset:6%;border-radius:42% 58% 55% 45%/50% 42% 58% 50%;background:linear-gradient(140deg,var(--brand),var(--teal));animation:morph 9s ease-in-out infinite alternate}
+@keyframes morph{to{border-radius:58% 42% 40% 60%/42% 58% 42% 58%;transform:rotate(6deg)}}
+.float{position:absolute;background:var(--surface);border-radius:20px;box-shadow:var(--shadow);padding:14px 16px;display:flex;align-items:center;gap:12px;font-weight:700}
+.float span.e{font-size:2.2rem}.float small{display:block;color:var(--muted);font-weight:500}
+.f1{top:6%;left:-2%}.f2{top:42%;right:-3%}.f3{bottom:6%;left:8%}
+/* sections */
+section{padding:44px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 16px;border-radius:99px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input,select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px;width:100%}
+.search{max-width:260px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:1/.8;display:grid;place-items:center;font-size:4.2rem;position:relative}
+.tag{position:absolute;top:12px;left:12px;background:var(--surface);color:var(--ink);font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:99px}
+.card .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.1rem}.card .cat{color:var(--muted);font-size:.88rem}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.price{font-weight:800;font-size:1.15rem}.price s{color:var(--muted);font-weight:400;font-size:.9rem;margin-left:6px}
+.stars{color:var(--accent);font-size:.9rem}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.cat-tile{border-radius:22px;padding:26px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;border:0;color:#14173d}
+.cat-tile b{font-family:'Bricolage Grotesque';font-size:1.4rem}.cat-tile span{font-size:2.4rem}
+.promo{background:var(--brand);color:var(--brand-ink);border-radius:28px;padding:44px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.promo h2{font-size:clamp(1.6rem,3vw,2.3rem)}.promo p{margin:8px 0 0;opacity:.85}
+.promo form{display:flex;gap:10px;min-width:min(380px,100%)}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.rev{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px}
+.rev p{margin:10px 0 14px}.rev small{color:var(--muted)}
+footer{border-top:1px solid var(--line);background:var(--surface);margin-top:40px;padding:36px 0 28px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.foot a{display:block;text-decoration:none;padding:3px 0}
+/* auth */
+.auth{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 68px);min-height:calc(100dvh - 68px)}
+.auth-art{background:linear-gradient(150deg,var(--brand),var(--teal));color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.auth-art h2{font-size:clamp(2rem,4vw,3rem)}.auth-art ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.auth-form{display:grid;place-items:center;padding:36px 20px}
+.auth-box{width:100%;max-width:420px}
+.auth-box h1{font-size:2.2rem;margin-bottom:6px}.auth-box>p{color:var(--muted);margin:0 0 22px}
+.field{margin-bottom:16px}.field label{display:block;font-weight:700;margin-bottom:6px;font-size:.95rem}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:6px;border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:8px;font-weight:700}
+.err{color:var(--danger);font-size:.88rem;margin-top:5px;min-height:1em}
+input[aria-invalid="true"]{border-color:var(--danger)}
+.meter{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;width:0;transition:width .25s,background .25s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.92rem;margin-bottom:18px}
+.row label{display:flex;gap:8px;align-items:center}.row input{width:auto}
+.alt{text-align:center;margin-top:18px;color:var(--muted)}.alt a{color:var(--brand);font-weight:700}
+.divider{display:flex;align-items:center;gap:12px;color:var(--muted);margin:18px 0;font-size:.9rem}.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.note{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:.85rem;color:var(--muted);margin-top:16px}
+/* cart */
+.scrim{position:fixed;inset:0;background:rgba(10,12,35,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--surface);z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:var(--shadow)}
+.drawer.on{transform:none}
+.d-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.d-body{flex:1;overflow:auto;padding:12px 20px}
+.line{display:grid;grid-template-columns:60px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .t{width:60px;height:60px;border-radius:14px;display:grid;place-items:center;font-size:1.8rem}
+.qty{display:inline-flex;align-items:center;gap:8px;margin-top:4px}
+.qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.d-foot{padding:18px 20px;border-top:1px solid var(--line)}
+.sum{display:flex;justify-content:space-between;margin-bottom:6px;color:var(--muted)}.sum.total{color:var(--ink);font-weight:800;font-size:1.15rem;margin-bottom:14px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;opacity:0;transition:.25s;z-index:60;pointer-events:none;font-weight:500}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:860px){.hero,.auth,.promo{grid-template-columns:1fr}.nav-links{display:none}.auth-art{display:none}.hero{padding-top:36px}.promo{padding:28px}.promo form{min-width:0}.f2{right:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header{backdrop-filter:blur(14px);background:color-mix(in srgb,var(--surface) 82%,transparent)}
+#view-home{position:relative;overflow:hidden}
+#view-home>.wrap,#view-home>section,#view-home>.marq{position:relative;z-index:1}
+.aurora{position:absolute;inset:0 0 auto;height:780px;z-index:0;pointer-events:none;background:radial-gradient(40% 50% at 15% 20%,rgba(242,163,58,.30),transparent 70%),radial-gradient(45% 55% at 85% 15%,rgba(14,124,123,.32),transparent 70%),radial-gradient(50% 60% at 55% 60%,rgba(42,47,143,.24),transparent 70%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(0,24px,0) scale(1.07)}}
+.hero>div:first-child>*{animation:rise .7s both}
+.hero>div:first-child>*:nth-child(2){animation-delay:.08s}.hero>div:first-child>*:nth-child(3){animation-delay:.16s}.hero>div:first-child>*:nth-child(4){animation-delay:.24s}.hero>div:first-child>*:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.stage .blob{box-shadow:inset 0 0 80px rgba(255,255,255,.25),0 30px 80px rgba(42,47,143,.35)}
+.float{backdrop-filter:blur(10px);animation:bob 5s ease-in-out infinite alternate}.f2{animation-delay:-2s}.f3{animation-delay:-3.5s}
+@keyframes bob{to{transform:translateY(-12px)}}
+.stats{display:flex;gap:34px;margin-top:34px;flex-wrap:wrap}.stats b{display:block;font:800 2rem 'Bricolage Grotesque',sans-serif;color:var(--brand)}.stats small{color:var(--muted)}
+.marq{border-block:1px solid var(--line);background:var(--surface);overflow:hidden;padding:14px 0;margin-top:20px}
+.marq div{display:flex;gap:48px;width:max-content;animation:scroll 30s linear infinite;font-weight:700;color:var(--muted)}
+.marq span::before{content:"✦";color:var(--accent);margin-right:48px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.flash{display:grid;grid-template-columns:1fr auto auto;gap:24px;align-items:center;background:linear-gradient(120deg,#14173d,#2a2f8f 60%,#0e7c7b);color:#fff;border-radius:28px;padding:30px 36px;box-shadow:var(--shadow)}
+.flash h2{font-size:clamp(1.5rem,3vw,2.2rem)}.flash p{margin:6px 0 0;opacity:.8}
+.cd{display:flex;gap:10px}.cd div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 14px;text-align:center;min-width:66px}.cd b{display:block;font:800 1.6rem 'Bricolage Grotesque',sans-serif}.cd small{opacity:.75}
+.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.thumb{overflow:hidden;transition:font-size .25s}.card:hover .thumb{font-size:4.9rem}
+.heart{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:0;background:var(--surface);color:#d6336c;font-size:1.2rem;box-shadow:var(--shadow);transition:transform .15s}.heart:active{transform:scale(1.3)}
+.qv{position:absolute;left:12px;right:12px;bottom:12px;border:0;border-radius:10px;padding:9px;background:rgba(20,23,61,.9);color:#fff;font-weight:700;font-size:.95rem;opacity:0;transform:translateY(8px);transition:.2s}
+.card:hover .qv,.qv:focus-visible{opacity:1;transform:none}@media (hover:none){.qv{opacity:1;transform:none}}
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(10,12,35,.6);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .2s}.modal.on{opacity:1;pointer-events:auto}
+.m-box{position:relative;background:var(--surface);border-radius:26px;max-width:760px;width:100%;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;transform:scale(.96);transition:transform .2s}.modal.on .m-box{transform:none}
+.m-art{display:grid;place-items:center;font-size:8rem;min-height:340px}.m-info{padding:32px;display:flex;flex-direction:column;gap:10px;justify-content:center}.m-x{position:absolute;top:12px;right:12px;z-index:2;background:var(--surface)}
+.ship{margin-bottom:14px}.ship small{color:var(--muted)}
+.prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--teal));z-index:35;transition:width .1s}
+main>div:not(.hide){animation:viewin .45s both}@keyframes viewin{from{opacity:0;transform:translateY(10px)}}
+.stage{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out}
+.card{position:relative}.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(242,163,58,.24),transparent 60%)}.card:hover::after{opacity:1}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(170px,auto);gap:16px}
+.bx{border-radius:24px;padding:26px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:14px}.bx h3{font-size:1.35rem}.bx p{color:var(--muted);margin:6px 0 0}.bx .big{font-size:2.6rem}
+.bx.a{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,var(--brand),var(--teal));color:#fff;border:0}.bx.a p{color:rgba(255,255,255,.85)}.bx.a h3{font-size:2rem}
+.bx.b{grid-column:span 2;background:var(--accent);color:#2a1a00;border:0}.bx.b p{color:#4a3000}
+@media (max-width:860px){.bento{grid-template-columns:1fr 1fr}.bx.a,.bx.b{grid-column:span 2}.bx.a{grid-row:auto}}
+.cmd-box{background:var(--surface);border-radius:20px;width:min(600px,100%);overflow:hidden;box-shadow:var(--shadow);align-self:start;margin-top:12vh}
+.cmdk-in{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 20px;font-size:1.1rem;background:transparent}
+.cmd-list{max-height:50vh;overflow:auto;padding:8px}.cmd-list button{display:flex;width:100%;align-items:center;gap:12px;padding:10px 12px;border:0;border-radius:12px;background:transparent;color:var(--ink);text-align:left}
+.cmd-list button[aria-selected="true"],.cmd-list button:hover{background:var(--bg)}.cmd-list small{margin-left:auto;color:var(--muted)}
+.skel{background:linear-gradient(100deg,var(--line) 30%,var(--surface) 50%,var(--line) 70%);background-size:200% 100%;animation:sh 1.2s linear infinite;border-radius:20px;min-height:330px}@keyframes sh{to{background-position:-200% 0}}
+.logo .door{transform-box:fill-box;transform-origin:left bottom;transition:transform .35s}.brand:hover .logo .door{transform:scaleX(.45) skewY(-6deg)}
+.brand-txt{display:flex;flex-direction:column;line-height:1}.brand-txt small{font-size:.72rem;color:var(--muted);margin-top:4px;letter-spacing:.03em}
+.auth-art .brand::before{content:"";width:40px;height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='15' fill='%23fff' fill-opacity='.2'/%3E%3Cpath d='M14 36V23a10 10 0 0 1 20 0v13M10 36h28' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3Cpath d='M19 36V24a5 5 0 0 1 10 0v12z' fill='%23f2a33a'/%3E%3C/svg%3E") center/contain no-repeat}
+.coupon{display:flex;gap:8px;margin-bottom:14px}.coupon input{padding:9px 12px}
+.art{width:84%;height:84%;transition:transform .3s}.card:hover .art{transform:scale(1.08) rotate(-2deg)}.m-art .art{width:80%;height:80%}.line .t svg{width:92%;height:92%}.cat-tile .art{width:104px;height:84px}
+.scene{position:absolute;inset:8%;width:84%;height:84%}
+@media (max-width:640px){.m-box,.flash{grid-template-columns:1fr}.m-art{min-height:200px;font-size:5rem}.flash{padding:24px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Nilaya home">
+      <svg class="logo" width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a52e8"/><stop offset="1" stop-color="#0e7c7b"/></linearGradient></defs>
+        <rect width="48" height="48" rx="15" fill="url(#lg)"/><circle cx="37" cy="11" r="3" fill="#f2a33a"/>
+        <path class="door" d="M19 36V24a5 5 0 0 1 10 0v12z" fill="#f2a33a"/><path d="M14 36V23a10 10 0 0 1 20 0v13M10 36h28" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+        
+        
+      </svg>
+      <span class="brand-txt"><span class="brand-name">Nilaya</span><small>home &amp; living</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Main"><a href="#shop" data-scroll>Shop</a><a href="#categories" data-scroll>Categories</a><a href="#reviews" data-scroll>Reviews</a></nav>
+    <div class="spacer"></div>
+    <button class="icon-btn" id="cmdBtn" aria-label="Quick search (Ctrl+K)" title="Quick search (Ctrl+K)">🔍</button>
+    <button class="icon-btn" id="wishBtn" aria-label="Saved items">♡<span class="badge" id="wishCount">0</span></button>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <button class="icon-btn" id="cartBtn" aria-label="Open cart">🛍<span class="badge" id="cartCount">0</span></button>
+    <span id="guestNav" style="display:flex;gap:8px"><a class="btn ghost" href="#login">Log in</a><a class="btn" href="#signup">Sign up</a></span>
+    <span id="userNav" class="hide" style="display:flex;gap:8px;align-items:center"><b id="hello"></b><button class="btn ghost" id="logout">Log out</button></span>
+  </div>
+</header>
+
+<main>
+<!-- LANDING -->
+<div id="view-home"><div class="aurora" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Things for your home, chosen with care.</h1>
+        <p>Nilaya brings together small-batch décor, kitchenware and daily essentials from makers across India. Free delivery over ₹999 and 30-day returns.</p>
+        <div class="cta"><a class="btn accent big" href="#shop" data-scroll>Shop new arrivals</a><a class="btn ghost big" href="#signup">Create account</a></div>
+        <div class="perks"><span>🚚 Free delivery over ₹999</span><span>↩ 30-day returns</span><span>🔒 Secure checkout</span></div>
+        <div class="stats"><div><b data-count="40" data-suf="k+">0</b><small>Happy homes</small></div><div><b data-count="350" data-suf="+">0</b><small>Indian makers</small></div><div><b data-count="4.8" data-dec="1">0</b><small>Average rating</small></div></div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="blob"></div>
+        <svg class="scene" viewBox="0 0 400 400"><rect x="70" y="250" width="260" height="14" rx="7" fill="#fff" opacity=".9"/><path d="M110 264v40M290 264v40" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/><path d="M130 250l8-44h44l8 44z" fill="#f2a33a"/><path d="M160 206c-10-30-30-40-50-38 6 26 24 38 50 38zM160 206c10-34 32-44 52-40-6 28-26 40-52 40zM160 206c-4-36 0-58 0-76 14 18 14 48 0 76z" fill="#d8f5e4"/><rect x="230" y="214" width="34" height="36" rx="8" fill="#fff"/><path d="M264 224h8a8 8 0 0 1 0 18h-8" fill="none" stroke="#fff" stroke-width="6"/><path d="M236 204q4-10 0-18M250 204q4-10 0-18" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/><rect x="95" y="86" width="86" height="64" rx="8" fill="none" stroke="#fff" stroke-width="6"/><circle cx="138" cy="112" r="13" fill="#f2a33a"/><path d="M98 147l30-26 24 18 20-14 6 22z" fill="#fff" opacity=".85"/><path d="M290 80v50" stroke="#fff" stroke-width="5"/><path d="M262 170h56l-12-44h-32z" fill="#f2a33a"/><ellipse cx="290" cy="180" rx="46" ry="10" fill="#fff6c8" opacity=".5"/><ellipse cx="200" cy="336" rx="130" ry="16" fill="#fff" opacity=".2"/></svg>
+        <div class="float f1"><span class="e">🪴</span><div>Jute planter<small>₹649</small></div></div>
+        <div class="float f2"><span class="e">🕯️</span><div>Soy candle<small>₹399</small></div></div>
+        <div class="float f3"><span class="e">☕</span><div>Clay mug set<small>₹899</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="marq" aria-hidden="true"><div><span>Handmade in India</span><span>Free delivery over ₹999</span><span>30-day easy returns</span><span>Recycled packaging</span><span>New drops every week</span><span>Secure checkout</span><span>Handmade in India</span><span>Free delivery over ₹999</span><span>30-day easy returns</span><span>Recycled packaging</span><span>New drops every week</span><span>Secure checkout</span></div></div>
+  <section style="padding-bottom:0"><div class="wrap"><div class="flash"><div><h2>Winter sale: up to 30% off</h2><p>Ends tonight at midnight. Prices already reduced.</p></div><div class="cd" role="timer"><div><b id="cdh">00</b><small>hrs</small></div><div><b id="cdm">00</b><small>min</small></div><div><b id="cds">00</b><small>sec</small></div></div><a class="btn accent big" href="#shop" data-scroll>Shop the sale</a></div></div></section>
+  <section id="categories"><div class="wrap">
+    <div class="sec-head"><h2>Shop by room</h2></div>
+    <div class="cats" id="cats"></div>
+  </div></section>
+
+  <section id="shop"><div class="wrap">
+    <div class="sec-head">
+      <h2>New arrivals</h2>
+      <div class="tools"><div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+        <input class="search" id="q" type="search" placeholder="Search products" aria-label="Search products">
+        <select id="sort" style="width:auto" aria-label="Sort"><option value="">Featured</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option><option value="rate">Top rated</option></select></div>
+    </div>
+    <div class="grid" id="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="promo">
+      <div><h2>Get ₹150 off your first order</h2><p>Join the Nilaya list for new drops and member-only offers.</p></div>
+      <form id="news"><input type="email" id="newsEmail" placeholder="you@example.com" aria-label="Email" required><button class="btn accent" type="submit">Get ₹150 off</button></form>
+    </div>
+  </div></section>
+
+  <section><div class="wrap"><div class="sec-head"><h2>Why homes choose Nilaya</h2></div>
+    <div class="bento">
+      <div class="bx a"><span class="big">🤝</span><div><h3>Made by 350+ Indian makers</h3><p>Every piece comes straight from the workshop, so makers keep a fair share of each sale.</p></div></div>
+      <div class="bx"><span class="big">🚚</span><div><h3>2-day dispatch</h3><p>Order today, shipped in 48 hours.</p></div></div>
+      <div class="bx"><span class="big">↩️</span><div><h3>30-day returns</h3><p>Changed your mind? Send it back free.</p></div></div>
+      <div class="bx b"><span class="big">♻️</span><div><h3>Plastic-free packaging</h3><p>Recycled paper and compostable fillers on every parcel.</p></div></div>
+    </div></div></section>
+
+  <section id="reviews"><div class="wrap">
+    <div class="sec-head"><h2>Loved by 40,000+ homes</h2></div>
+    <div class="reviews">
+      <div class="rev"><div class="stars">★★★★★</div><p>The mug set arrived wrapped in recycled paper and not a single chip. It feels handmade, because it is.</p><small>Ananya R., Hyderabad</small></div>
+      <div class="rev"><div class="stars">★★★★★</div><p>Ordered on Monday, candle on my desk by Thursday. The smell is gentle, not perfumey.</p><small>Karthik S., Tirupati</small></div>
+      <div class="rev"><div class="stars">★★★★☆</div><p>Great quality planters. I wish there were more colour options, but returns were painless.</p><small>Meera N., Bengaluru</small></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- LOGIN -->
+<div id="view-login" class="hide">
+  <div class="auth">
+    <div class="auth-art"><a class="brand" href="#home"><span class="brand-name" style="color:#fff">Nilaya</span></a>
+      <div><h2>Welcome back to your home edit.</h2><p style="opacity:.85;margin-top:12px">Pick up where you left off: saved items, orders and your cart.</p></div>
+      <ul><li>✓ Track every order in one place</li><li>✓ Faster checkout with saved details</li><li>✓ Member-only early access</li></ul></div>
+    <div class="auth-form"><div class="auth-box">
+      <h1>Log in</h1><p>Enter your details to access your account.</p>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="email" placeholder="you@example.com"><div class="err" data-for="lEmail"></div></div>
+        <div class="field"><label for="lPass">Password</label><div class="pw"><input id="lPass" type="password" autocomplete="current-password" placeholder="Your password"><button type="button" data-toggle="lPass">Show</button></div><div class="err" data-for="lPass"></div></div>
+        <div class="row"><label><input type="checkbox" id="remember"> Keep me logged in</label><a href="#login" id="forgot">Forgot password?</a></div>
+        <button class="btn big" style="width:100%" type="submit">Log in</button>
+        <div class="err" id="lErr" style="text-align:center;margin-top:10px"></div>
+      </form>
+      <div class="divider">or</div>
+      <button class="btn ghost big" style="width:100%" id="guest">Continue as guest</button>
+      <p class="alt">New to Nilaya? <a href="#signup">Create an account</a></p>
+      <div class="note">Demo store: accounts are saved only in this browser.</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- SIGNUP -->
+<div id="view-signup" class="hide">
+  <div class="auth">
+    <div class="auth-art"><a class="brand" href="#home"><span class="brand-name" style="color:#fff">Nilaya</span></a>
+      <div><h2>Make your place feel like yours.</h2><p style="opacity:.85;margin-top:12px">Create a free account and get ₹150 off your first order.</p></div>
+      <ul><li>✓ Free delivery over ₹999</li><li>✓ 30-day easy returns</li><li>✓ Wishlist and order history</li></ul></div>
+    <div class="auth-form"><div class="auth-box">
+      <h1>Create account</h1><p>It takes less than a minute.</p>
+      <form id="signupForm" novalidate>
+        <div class="field"><label for="sName">Full name</label><input id="sName" autocomplete="name" placeholder="Your name"><div class="err" data-for="sName"></div></div>
+        <div class="field"><label for="sEmail">Email</label><input id="sEmail" type="email" autocomplete="email" placeholder="you@example.com"><div class="err" data-for="sEmail"></div></div>
+        <div class="field"><label for="sPass">Password</label><div class="pw"><input id="sPass" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" data-toggle="sPass">Show</button></div><div class="meter"><i id="meter"></i></div><div class="err" data-for="sPass"></div></div>
+        <div class="field"><label for="sPass2">Confirm password</label><input id="sPass2" type="password" autocomplete="new-password" placeholder="Repeat password"><div class="err" data-for="sPass2"></div></div>
+        <div class="row"><label><input type="checkbox" id="terms"> I agree to the Terms and Privacy Policy</label></div>
+        <div class="err" data-for="terms" style="margin-top:-12px;margin-bottom:10px"></div>
+        <button class="btn big" style="width:100%" type="submit">Create account</button>
+      </form>
+      <p class="alt">Already a member? <a href="#login">Log in</a></p>
+    </div></div>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap foot">
+  <div><b class="brand-name" style="color:var(--brand);font-size:1.3rem">Nilaya</b><p style="max-width:28ch">Home goods, made to be lived with.</p></div>
+  <div><b style="color:var(--ink)">Shop</b><a href="#shop" data-scroll>New arrivals</a><a href="#categories" data-scroll>Categories</a></div>
+  <div><b style="color:var(--ink)">Account</b><a href="#login">Log in</a><a href="#signup">Sign up</a></div>
+  <div><b style="color:var(--ink)">Help</b><a href="#home">Shipping</a><a href="#home">Returns</a></div>
+</div><div class="wrap" style="margin-top:20px;font-size:.88rem">© 2026 Nilaya. Demo storefront.</div></footer>
+
+<div class="prog" id="prog"></div><div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+  <div class="d-head"><h3 style="font-size:1.3rem">Your cart</h3><button class="icon-btn" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div class="d-body" id="cartBody"></div>
+  <div class="d-foot" id="cartFoot"></div>
+</aside>
+<div class="modal" id="qv" role="dialog" aria-modal="true" aria-label="Product quick view"><div class="m-box"><button class="icon-btn m-x" id="qvx" aria-label="Close">✕</button><div class="m-art" id="qvArt" aria-hidden="true"></div><div class="m-info" id="qvInfo"></div></div></div>
+<div class="modal" id="cmd" role="dialog" aria-modal="true" aria-label="Quick search"><div class="cmd-box"><input class="cmdk-in" id="cmdIn" placeholder="Search products or jump to a page" autocomplete="off" aria-label="Quick search"><div class="cmd-list" id="cmdList"></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var P=[
+{id:1,n:"Clay mug set (2)",c:"Kitchen",p:899,o:1199,r:4.8,e:"☕",bg:"#fbd9a8",t:"Bestseller"},
+{id:2,n:"Jute planter",c:"Living",p:649,o:0,r:4.6,e:"🪴",bg:"#c9ead6",t:""},
+{id:3,n:"Soy wax candle",c:"Living",p:399,o:499,r:4.7,e:"🕯️",bg:"#e6d4f7",t:"Sale"},
+{id:4,n:"Cotton throw blanket",c:"Bedroom",p:1799,o:0,r:4.9,e:"🧣",bg:"#ffd6d1",t:"New"},
+{id:5,n:"Brass serving spoon",c:"Kitchen",p:549,o:0,r:4.4,e:"🥄",bg:"#fff0b8",t:""},
+{id:6,n:"Linen pillow cover",c:"Bedroom",p:699,o:899,r:4.5,e:"🛏️",bg:"#d3e4ff",t:"Sale"},
+{id:7,n:"Desk lamp, warm glow",c:"Workspace",p:1499,o:0,r:4.7,e:"💡",bg:"#ffe3b0",t:"New"},
+{id:8,n:"Teak desk organiser",c:"Workspace",p:1199,o:0,r:4.6,e:"🗂️",bg:"#e5d3bd",t:""}
+];
+var CATS=[["Kitchen","🍳","#fbd9a8"],["Living","🛋️","#c9ead6"],["Bedroom","🌙","#d3e4ff"],["Workspace","💻","#ffd6d1"]];
+var ART={
+1:`<ellipse cx='100' cy='136' rx='72' ry='8' fill='#0002'/><rect x='38' y='62' width='50' height='62' rx='10' fill='#c2693d'/><path d='M88 76h10a12 12 0 0 1 0 28H88' fill='none' stroke='#c2693d' stroke-width='8'/><rect x='38' y='62' width='50' height='10' rx='5' fill='#a5522c'/><rect x='108' y='78' width='46' height='46' rx='9' fill='#2a2f8f'/><path d='M154 90h8a10 10 0 0 1 0 22h-8' fill='none' stroke='#2a2f8f' stroke-width='7'/><rect x='108' y='78' width='46' height='9' rx='4' fill='#1d2170'/><path d='M56 50q6-10 0-18M70 50q6-10 0-18' stroke='#fff' stroke-width='3' fill='none' opacity='.8' stroke-linecap='round'/>`,
+2:`<ellipse cx='100' cy='140' rx='44' ry='7' fill='#0002'/><path d='M70 98h60l-8 40H78z' fill='#c9a26b'/><rect x='66' y='92' width='68' height='12' rx='4' fill='#b08650'/><path d='M100 92C92 66 76 56 62 58c4 20 18 32 38 34zM100 92c8-30 24-42 40-40-4 22-18 34-40 40zM100 92c-2-30 0-48 0-62 12 14 12 40 0 62z' fill='#2f8f5b'/>`,
+3:`<ellipse cx='100' cy='138' rx='48' ry='7' fill='#0002'/><rect x='68' y='76' width='64' height='58' rx='12' fill='#fff' stroke='#7b5ea7' stroke-width='3'/><rect x='76' y='100' width='48' height='22' rx='4' fill='#f2d6a8'/><path d='M100 76v-14' stroke='#333' stroke-width='3'/><path d='M100 60c-9-9-3-18 0-26 3 8 9 17 0 26z' fill='#f2a33a'/><path d='M100 58c-4-4-1-9 0-13 2 4 4 9 0 13z' fill='#ffe08a'/>`,
+4:`<rect x='42' y='92' width='116' height='40' rx='8' fill='#e8685c'/><rect x='48' y='62' width='104' height='34' rx='8' fill='#fff'/><rect x='42' y='92' width='116' height='9' fill='#f2a33a'/><rect x='48' y='78' width='104' height='6' fill='#2a2f8f'/><path d='M50 120h100' stroke='#fff' stroke-width='3' stroke-dasharray='6 6'/>`,
+5:`<g transform='rotate(-35 100 80)'><ellipse cx='100' cy='40' rx='26' ry='32' fill='#d9a21b'/><ellipse cx='100' cy='40' rx='19' ry='25' fill='#f0c24a'/><rect x='95' y='68' width='10' height='76' rx='5' fill='#d9a21b'/></g>`,
+6:`<path d='M44 44q56-12 112 0 10 36 0 72-56 12-112 0-10-36 0-72z' fill='#fff' stroke='#7b9be0' stroke-width='3'/><path d='M70 98h60M70 112h60' stroke='#7b9be0' stroke-width='3' stroke-linecap='round' opacity='.6'/><circle cx='100' cy='72' r='14' fill='#2a2f8f' opacity='.85'/>`,
+7:`<ellipse cx='100' cy='142' rx='38' ry='7' fill='#0002'/><rect x='78' y='130' width='44' height='8' rx='4' fill='#2a2f8f'/><path d='M100 130L84 84l30-26' fill='none' stroke='#2a2f8f' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/><path d='M98 36l38 14-14 28z' fill='#f2a33a'/><path d='M130 84l22 34h-46z' fill='#fff6c8' opacity='.7'/>`,
+8:`<ellipse cx='100' cy='138' rx='58' ry='7' fill='#0002'/><rect x='48' y='84' width='104' height='50' rx='8' fill='#9a6a3a'/><rect x='48' y='84' width='104' height='10' rx='4' fill='#b98550'/><path d='M82 84v50M118 84v50' stroke='#7a5128' stroke-width='3'/><path d='M62 84l-4-34M72 84l4-28' stroke='#2a2f8f' stroke-width='5' stroke-linecap='round'/><path d='M100 84l-2-40' stroke='#e8685c' stroke-width='5' stroke-linecap='round'/><path d='M136 84l6-30M128 84l-2-24' stroke='#0e7c7b' stroke-width='5' stroke-linecap='round'/>`};
+function art(id){return "<svg class='art' viewBox='0 0 200 160' role='img' aria-label='Product illustration'>"+ART[id]+"</svg>"}
+var state={cat:"All",q:"",sort:"",cart:{},user:null};
+function sg(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function ss(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+state.cart=sg("nilaya:cart")||{};state.user=sg("nilaya:session");
+var inr=function(n){return "₹"+n.toLocaleString("en-IN")};
+
+function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove("on")},2200)}
+
+/* routing */
+function route(){
+  var h=(location.hash||"#home").slice(1);
+  if(["home","login","signup"].indexOf(h)<0){h="home"}
+  ["home","login","signup"].forEach(function(v){$("#view-"+v).classList.toggle("hide",v!==h)});
+  if((h==="login"||h==="signup")&&state.user){location.hash="#home";return}
+  window.scrollTo(0,0);
+  document.title=(h==="login"?"Log in":h==="signup"?"Sign up":"Home goods, made to be lived with")+" – Nilaya";
+}
+window.addEventListener("hashchange",route);
+$$("[data-scroll]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();if(location.hash&&location.hash!=="#home"){location.hash="#home"}var id=a.getAttribute("href").slice(1);setTimeout(function(){var el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth"})},60)})});
+
+/* catalogue */
+function stars(r){var f=Math.round(r);return "★★★★★".slice(0,f)+"☆☆☆☆☆".slice(0,5-f)}
+function renderChips(){
+  var names=["All"].concat(CATS.map(function(c){return c[0]}),["Saved"]);
+  $("#chips").innerHTML=names.map(function(n){return '<button class="chip" aria-pressed="'+(state.cat===n)+'" data-cat="'+n+'">'+n+'</button>'}).join("");
+  $$("[data-cat]").forEach(function(b){b.onclick=function(){state.cat=b.dataset.cat;renderChips();renderGrid()}});
+}
+function renderGrid(){
+  var list=P.filter(function(p){return (state.cat==="All"||(state.cat==="Saved"?!!wish[p.id]:p.c===state.cat))&&p.n.toLowerCase().indexOf(state.q.toLowerCase())>-1});
+  if(state.sort==="asc")list.sort(function(a,b){return a.p-b.p});
+  if(state.sort==="desc")list.sort(function(a,b){return b.p-a.p});
+  if(state.sort==="rate")list.sort(function(a,b){return b.r-a.r});
+  $("#grid").innerHTML=list.length?list.map(function(p){
+    return '<article class="card"><div class="thumb" style="background:'+p.bg+'">'+art(p.id)+(p.t?'<span class="tag">'+p.t+'</span>':'')+'<button class="heart" data-wish="'+p.id+'" aria-pressed="'+!!wish[p.id]+'" aria-label="Save '+p.n+' to wishlist">'+(wish[p.id]?'♥':'♡')+'</button><button class="qv" data-qv="'+p.id+'">Quick view</button></div><div class="body"><span class="cat">'+p.c+'</span><h3>'+p.n+'</h3><span class="stars" aria-label="Rated '+p.r+' out of 5">'+stars(p.r)+' <small style="color:var(--muted)">'+p.r+'</small></span><div class="price-row"><span class="price">'+inr(p.p)+(p.o?'<s>'+inr(p.o)+'</s>':'')+'</span><button class="btn" data-add="'+p.id+'" aria-label="Add '+p.n+' to cart">Add</button></div></div></article>'
+  }).join(""):'<div class="empty">'+(state.cat==="Saved"&&!state.q?"Nothing saved yet. Tap the heart on any product to keep it here.":"No products match your search. Try a different word or choose All.")+'</div>';
+  $$("[data-add]").forEach(function(b){b.onclick=function(){add(+b.dataset.add)}});
+  $$("[data-wish]").forEach(function(b){b.onclick=function(){toggleWish(+b.dataset.wish)}});
+  $$("[data-qv]").forEach(function(b){b.onclick=function(){openQV(+b.dataset.qv)}});
+}
+$("#cats").innerHTML=CATS.map(function(c){return '<button class="cat-tile" style="background:'+c[2]+'" data-pick="'+c[0]+'">'+art({Kitchen:1,Living:2,Bedroom:4,Workspace:7}[c[0]])+'<b>'+c[0]+'</b></button>'}).join("");
+$$("[data-pick]").forEach(function(b){b.onclick=function(){state.cat=b.dataset.pick;renderChips();renderGrid();$("#shop").scrollIntoView({behavior:"smooth"})}});
+$("#q").addEventListener("input",function(e){state.q=e.target.value;renderGrid()});
+$("#sort").addEventListener("change",function(e){state.sort=e.target.value;renderGrid()});
+
+/* cart */
+function save(){ss("nilaya:cart",state.cart)}
+function add(id){state.cart[id]=(state.cart[id]||0)+1;save();renderCart();toast("Added to cart")}
+function setQty(id,d){state.cart[id]=(state.cart[id]||0)+d;if(state.cart[id]<=0)delete state.cart[id];save();renderCart()}
+function renderCart(){
+  var ids=Object.keys(state.cart),count=0,sub=0;
+  var rows=ids.map(function(id){var p=P.filter(function(x){return x.id==id})[0];if(!p)return "";var q=state.cart[id];count+=q;sub+=q*p.p;
+    return '<div class="line"><div class="t" style="background:'+p.bg+'">'+art(p.id)+'</div><div><b>'+p.n+'</b><div class="qty"><button data-d="-1" data-id="'+id+'" aria-label="Decrease">−</button><span>'+q+'</span><button data-d="1" data-id="'+id+'" aria-label="Increase">+</button></div></div><b>'+inr(p.p*q)+'</b></div>'}).join("");
+  $("#cartCount").textContent=count;
+  $("#cartBody").innerHTML=rows||'<p style="color:var(--muted);text-align:center;padding:40px 0">Your cart is empty. Add something you love from the shop.</p>';
+  var ship=sub>=999||!sub?0:79;var disc=state.coupon&&sub?150:0;
+  $("#cartFoot").innerHTML=count?'<div class="ship"><small>'+(sub>=999?'You unlocked free delivery 🎉':'Add '+inr(999-sub)+' more for free delivery')+'</small><div class="meter"><i style="width:'+Math.min(100,sub/9.99)+'%;background:var(--accent)"></i></div></div><div class="sum"><span>Subtotal</span><span>'+inr(sub)+'</span></div><div class="sum"><span>Delivery</span><span>'+(ship?inr(ship):"Free")+'</span></div>'+(disc?'<div class="sum"><span>Coupon NILAYA150</span><span>−'+inr(disc)+'</span></div>':'')+'<div class="sum total"><span>Total</span><span>'+inr(sub+ship-disc)+'</span></div><form class="coupon" id="cpn"><input id="cpnIn" placeholder="Coupon code" aria-label="Coupon code"><button class="btn ghost" type="submit">Apply</button></form><button class="btn big" style="width:100%" id="checkout">Checkout</button>':'';
+  $$("[data-d]").forEach(function(b){b.onclick=function(){setQty(b.dataset.id,+b.dataset.d)}});
+  var cp=$("#cpn");if(cp)cp.onsubmit=function(e){e.preventDefault();var v=$("#cpnIn").value.trim().toUpperCase();if(v==="NILAYA150"){state.coupon=true;toast("Coupon applied: ₹150 off");renderCart()}else{toast("That code isn't valid. Try NILAYA150")}};
+  var co=$("#checkout");if(co)co.onclick=function(){
+    if(!state.user){toggleCart(false);toast("Log in to place your order");location.hash="#login";return}
+    state.cart={};save();renderCart();toggleCart(false);toast("Order placed. Thank you, "+state.user.name.split(" ")[0]+"!")}
+}
+function toggleCart(on){$("#drawer").classList.toggle("on",on);$("#scrim").classList.toggle("on",on);$("#drawer").setAttribute("aria-hidden",!on)}
+$("#cartBtn").onclick=function(){toggleCart(true)};$("#closeCart").onclick=$("#scrim").onclick=function(){toggleCart(false)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){toggleCart(false);$("#qv").classList.remove("on")}});
+
+/* theme */
+$("#themeBtn").onclick=function(){var r=document.documentElement,d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=d?"light":"dark"};
+
+/* auth */
+function sha(s){if(!(window.crypto&&crypto.subtle))return Promise.resolve(btoa(unescape(encodeURIComponent(s))));
+  return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,"0")}).join("")})}
+function err(id,m){var e=$('[data-for="'+id+'"]');if(e)e.textContent=m||"";var i=document.getElementById(id);if(i)i.setAttribute("aria-invalid",m?"true":"false")}
+var emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function setUser(u){state.user=u;ss("nilaya:session",u);paintUser()}
+function paintUser(){var u=state.user;$("#guestNav").classList.toggle("hide",!!u);$("#userNav").classList.toggle("hide",!u);if(u)$("#hello").textContent="Hi, "+u.name.split(" ")[0]}
+$("#logout").onclick=function(){state.user=null;try{localStorage.removeItem("nilaya:session")}catch(e){}paintUser();toast("You are logged out");location.hash="#home"};
+$$("[data-toggle]").forEach(function(b){b.onclick=function(){var i=document.getElementById(b.dataset.toggle),s=i.type==="password";i.type=s?"text":"password";b.textContent=s?"Hide":"Show"}});
+function strength(v){var s=0;if(v.length>=8)s++;if(/[A-Z]/.test(v)&&/[a-z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;return s}
+$("#sPass").addEventListener("input",function(e){var s=strength(e.target.value),m=$("#meter");m.style.width=(s*25)+"%";m.style.background=["#c0362c","#c0362c","#f2a33a","#1a7f4b","#1a7f4b"][s]});
+
+$("#signupForm").addEventListener("submit",function(e){
+  e.preventDefault();var n=$("#sName").value.trim(),em=$("#sEmail").value.trim().toLowerCase(),p=$("#sPass").value,p2=$("#sPass2").value,ok=true;
+  function chk(id,bad,msg){err(id,bad?msg:"");if(bad)ok=false}
+  chk("sName",n.length<2,"Enter your full name.");
+  chk("sEmail",!emailRe.test(em),"Enter a valid email, like you@example.com.");
+  chk("sPass",strength(p)<3||p.length<8,"Use 8+ characters with upper and lower case letters and a number.");
+  chk("sPass2",p!==p2,"Passwords don't match.");
+  chk("terms",!$("#terms").checked,"Accept the terms to continue.");
+  if(!ok)return;
+  var users=sg("nilaya:users")||{};
+  if(users[em]){err("sEmail","This email already has an account. Log in instead.");return}
+  sha(p).then(function(h){users[em]={name:n,hash:h};ss("nilaya:users",users);setUser({name:n,email:em});toast("Welcome to Nilaya, "+n.split(" ")[0]+"!");location.hash="#home"})
+});
+$("#loginForm").addEventListener("submit",function(e){
+  e.preventDefault();var em=$("#lEmail").value.trim().toLowerCase(),p=$("#lPass").value,ok=true;$("#lErr").textContent="";
+  err("lEmail",emailRe.test(em)?"":"Enter a valid email, like you@example.com.");if(!emailRe.test(em))ok=false;
+  err("lPass",p?"":"Enter your password.");if(!p)ok=false;if(!ok)return;
+  var users=sg("nilaya:users")||{},u=users[em];
+  if(!u){$("#lErr").textContent="No account found for this email. Sign up to create one.";return}
+  sha(p).then(function(h){if(h!==u.hash){$("#lErr").textContent="Incorrect password. Check it and try again.";return}
+    setUser({name:u.name,email:em});toast("Welcome back, "+u.name.split(" ")[0]+"!");location.hash="#home"})
+});
+$("#forgot").onclick=function(e){e.preventDefault();toast("Password reset isn't available in this demo")};
+$("#guest").onclick=function(){setUser({name:"Guest",email:""});toast("Browsing as guest");location.hash="#home"};
+$("#news").addEventListener("submit",function(e){e.preventDefault();toast("You're in! Use code NILAYA150 at checkout.");$("#newsEmail").value=""});
+
+var wish=sg("nilaya:wish")||{};
+function toggleWish(id){if(wish[id])delete wish[id];else wish[id]=1;ss("nilaya:wish",wish);wc();toast(wish[id]?"Saved to wishlist":"Removed from wishlist");renderGrid()}
+function openQV(id){var p=P.filter(function(x){return x.id==id})[0];$("#qvArt").style.background=p.bg;$("#qvArt").innerHTML=art(p.id);
+$("#qvInfo").innerHTML='<span class="cat">'+p.c+'</span><h2 style="font-size:1.8rem">'+p.n+'</h2><span class="stars">'+stars(p.r)+' '+p.r+'</span><div class="price" style="font-size:1.6rem">'+inr(p.p)+(p.o?'<s>'+inr(p.o)+'</s>':'')+'</div><p style="color:var(--muted)">Handpicked by our team and packed in recycled materials. Ships in 2 days with free 30-day returns.</p><button class="btn big" id="qvAdd">Add to cart</button>';
+$("#qvAdd").onclick=function(){add(id);$("#qv").classList.remove("on")};$("#qv").classList.add("on")}
+$("#qvx").onclick=function(){$("#qv").classList.remove("on")};
+$("#qv").addEventListener("click",function(e){if(e.target.id==="qv")e.target.classList.remove("on")});
+function tick(){var n=new Date(),e=new Date(n);e.setHours(24,0,0,0);var s=Math.floor((e-n)/1000);[["cdh",3600],["cdm",60],["cds",1]].forEach(function(a){var v=Math.floor(s/a[1]);s-=v*a[1];$("#"+a[0]).textContent=String(v).padStart(2,"0")})}
+tick();setInterval(tick,1000);
+$$("[data-count]").forEach(function(el){var t=+el.dataset.count,d=el.dataset.suf||"",k=0,f=!!el.dataset.dec;var iv=setInterval(function(){k+=t/40;if(k>=t){k=t;clearInterval(iv)}el.textContent=(f?k.toFixed(1):Math.round(k).toLocaleString("en-IN"))+d},30)});
+var prog=$("#prog");
+window.addEventListener("scroll",function(){var h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+"%"},{passive:true});
+var stg=$(".stage");
+if(stg&&matchMedia("(hover:hover)").matches){var hr=$(".hero");hr.addEventListener("mousemove",function(e){var r=stg.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stg.style.setProperty("--ry",(x*14)+"deg");stg.style.setProperty("--rx",(-y*14)+"deg")});hr.addEventListener("mouseleave",function(){stg.style.setProperty("--ry","0deg");stg.style.setProperty("--rx","0deg")})}
+$("#grid").addEventListener("mousemove",function(e){var c=e.target.closest(".card");if(!c)return;var r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")});
+var cmdSel=0,cmdItems=[];
+function cmdRender(){var q=$("#cmdIn").value.toLowerCase().trim();
+ var pages=[["Go to home","#home","🏠"],["Log in","#login","🔑"],["Sign up","#signup","✨"],["Open cart","cart","🛍"]];
+ cmdItems=pages.filter(function(x){return !q||x[0].toLowerCase().indexOf(q)>-1}).map(function(x){return {t:x[0],s:"Page",e:x[2],go:x[1]}}).concat(P.filter(function(p){return q&&p.n.toLowerCase().indexOf(q)>-1}).map(function(p){return {t:p.n,s:inr(p.p),e:p.e,id:p.id}}));
+ cmdSel=Math.min(cmdSel,Math.max(cmdItems.length-1,0));
+ $("#cmdList").innerHTML=cmdItems.length?cmdItems.map(function(x,i){return '<button data-i="'+i+'" aria-selected="'+(i===cmdSel)+'"><span>'+x.e+'</span>'+x.t+'<small>'+x.s+'</small></button>'}).join(""):'<p style="padding:16px;color:var(--muted)">Nothing matches that search. Try “mug” or “lamp”.</p>';
+ $$("#cmdList button").forEach(function(b){b.onclick=function(){cmdRun(+b.dataset.i)}})}
+function cmdRun(i){var x=cmdItems[i];if(!x)return;closeCmd();if(x.id){openQV(x.id)}else if(x.go==="cart"){toggleCart(true)}else{location.hash=x.go}}
+function openCmd(){$("#cmd").classList.add("on");$("#cmdIn").value="";cmdSel=0;cmdRender();setTimeout(function(){$("#cmdIn").focus()},30)}
+function closeCmd(){$("#cmd").classList.remove("on")}
+$("#cmdBtn").onclick=openCmd;
+$("#cmd").addEventListener("click",function(e){if(e.target.id==="cmd")closeCmd()});
+$("#cmdIn").addEventListener("input",function(){cmdSel=0;cmdRender()});
+$("#cmdIn").addEventListener("keydown",function(e){if(e.key==="ArrowDown"){e.preventDefault();cmdSel=Math.min(cmdSel+1,cmdItems.length-1);cmdRender()}else if(e.key==="ArrowUp"){e.preventDefault();cmdSel=Math.max(cmdSel-1,0);cmdRender()}else if(e.key==="Enter"){cmdRun(cmdSel)}});
+document.addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openCmd()}else if(e.key==="Escape")closeCmd()});
+function wc(){$("#wishCount").textContent=Object.keys(wish).length}
+$("#wishBtn").onclick=function(){state.cat="Saved";state.q="";$("#q").value="";if(location.hash&&location.hash!=="#home"){location.hash="#home"}renderChips();renderGrid();setTimeout(function(){$("#shop").scrollIntoView({behavior:"smooth"})},80)};
+if(matchMedia("(hover:hover)").matches){$$(".btn.big").forEach(function(b){b.addEventListener("mousemove",function(e){var r=b.getBoundingClientRect();b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.15)+"px,"+((e.clientY-r.top-r.height/2)*.25)+"px)"});b.addEventListener("mouseleave",function(){b.style.transform=""})})}
+wc();
+renderChips();setTimeout(renderGrid,450);renderCart();paintUser();route();
+})();
+</script>
+</body>
+</html>
